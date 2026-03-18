@@ -3,7 +3,7 @@
 This is a full-stack e-commerce management system developed as part of
 the Web Programming course at **Dumlupınar University (DPU)**.
 
-`<img src="public/img/config/dashboard.png">`{=html}
+![Dashboard](public/img/config/dashboard.png)
 
 ## Project Overview
 

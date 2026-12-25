@@ -88,8 +88,10 @@ class ProfileController extends Controller
             return redirect()->route('profile');
     	}
 
+        // An SVG file can hold a script, so it is not accepted as a picture.
+        // ملف الرسم المتجه قد يحمل برنامجًا، لذلك لا يُقبل صورةً
         $request->validate([
-            'avatar' => 'required|image|mimes:jpeg,png,jpg,gif,svg,ico|max:2048',
+            'avatar' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         if($request->file('avatar')){

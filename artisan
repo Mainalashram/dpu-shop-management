@@ -3,6 +3,10 @@
 
 define('LARAVEL_START', microtime(true));
 
+// Laravel 8 is older than PHP 8.4. Without this line, new versions of PHP print notes about its files before every answer.
+// إطار العمل أقدم من النسخ الجديدة للغة، ومن دون هذا السطر تظهر ملاحظات عن ملفاته قبل كل جواب
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 /*
 |--------------------------------------------------------------------------
 | Register The Auto Loader

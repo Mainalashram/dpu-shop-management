@@ -80,8 +80,12 @@
 														<p>Do you really want to delete ({{ $user->name }}) ?</p>
 													</div>
 													<div class="modal-footer">
-														<button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
-														<a href="{{ route('user.destroy', $user->id) }}"><button type="button" class="btn btn-danger"><i class="fa fa-trash"></i> Delete</button></a>
+														<form method="POST" action="{{ route('user.destroy', $user->id) }}">
+															@csrf
+															@method('DELETE')
+															<button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
+															<button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Delete</button>
+														</form>
 													</div>
 												</div>
 											</div>

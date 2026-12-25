@@ -37,7 +37,7 @@ Route::group(['namespace' => 'App\Http\Controllers\User'], function (){
 	Route::get('/user/edit/password/{id}', 'UserController@editPassword')->name('user.edit.password');
 	Route::put('/user/update/password/{id}', 'UserController@updatePassword')->name('user.update.password');
 	Route::get('/user/show/{id}', 'UserController@show')->name('user.show');
-	Route::get('/user/destroy/{id}', 'UserController@destroy')->name('user.destroy');
+	Route::delete('/user/destroy/{id}', 'UserController@destroy')->name('user.destroy');
 	// Roles
 	Route::get('/role', 'RoleController@index')->name('role');
 	Route::get('/role/create', 'RoleController@create')->name('role.create');
@@ -45,7 +45,7 @@ Route::group(['namespace' => 'App\Http\Controllers\User'], function (){
 	Route::get('/role/edit/{id}', 'RoleController@edit')->name('role.edit');
 	Route::put('/role/update/{id}', 'RoleController@update')->name('role.update');
 	Route::get('/role/show/{id}', 'RoleController@show')->name('role.show');
-	Route::get('/role/destroy/{id}', 'RoleController@destroy')->name('role.destroy');
+	Route::delete('/role/destroy/{id}', 'RoleController@destroy')->name('role.destroy');
 });
 
 Route::resource('categories', 'App\Http\Controllers\AdminCategoryController')->except([

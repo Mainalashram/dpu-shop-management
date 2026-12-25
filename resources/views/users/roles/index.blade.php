@@ -43,7 +43,7 @@
 											<td>{{ $role->label }}</td>               
 											<td>{{ $role->created_at->format('d/m/Y H:i') }}</td>             
 											<td class="text-center"> 
-												 <a class="btn btn-default  btn-xs" href="{{ route('role.show', $role->id) }}" title=See {{ $role->name }}"><i class="fa fa-eye">   </i></a>						 
+												 <a class="btn btn-default  btn-xs" href="{{ route('role.show', $role->id) }}" title="See {{ $role->name }}"><i class="fa fa-eye">   </i></a>						 
 												 <a class="btn btn-warning  btn-xs" href="{{ route('role.edit', $role->id) }}" title="Edit {{ $role->name }}"><i class="fa fa-pencil"></i></a>
 												 <a class="btn btn-danger  btn-xs" href="#" title="Delete {{ $role->name}}" data-toggle="modal" data-target="#modal-delete-{{ $role->id }}"><i class="fa fa-trash"></i></a>
 											</td> 
@@ -61,8 +61,12 @@
 														<p>Do you really want to delete ({{ $role->name }}) ?</p>
 													</div>
 													<div class="modal-footer">
-														<button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
-														<a href="{{ route('role.destroy', $role->id) }}" ><button type="button" class="btn btn-danger"><i class="fa fa-trash"></i> Delete</button></a>
+														<form method="POST" action="{{ route('role.destroy', $role->id) }}">
+															@csrf
+															@method('DELETE')
+															<button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
+															<button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Delete</button>
+														</form>
 													</div>
 												</div>
 											</div>

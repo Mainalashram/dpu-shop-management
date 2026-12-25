@@ -5,6 +5,10 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Laravel 8 is older than PHP 8.4. Without this line, new versions of PHP print notes about its files above every page.
+// إطار العمل أقدم من النسخ الجديدة للغة، ومن دون هذا السطر تظهر ملاحظات عن ملفاته فوق كل صفحة
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 /*
 |--------------------------------------------------------------------------
 | Check If The Application Is Under Maintenance

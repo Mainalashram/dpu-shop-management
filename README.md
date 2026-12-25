@@ -10,7 +10,7 @@ the Web Programming course at **Dumlupınar University (DPU)**.
 -   **Developer:** Main Alashram
 -   **Completion Date:** May 2022
 -   **Framework:** Laravel 8.x
--   **Template:** AdminLTE v3.1
+-   **Template:** AdminLTE v2.4
 -   **Database:** MySQL
 
 ------------------------------------------------------------------------
@@ -96,13 +96,11 @@ Password: root
 ## Features (Legacy 2022 Version)
 
 **Product Catalog**\
-Full CRUD operations for shop items.
+Pages to list, add, edit and delete products, categories and posts.
 
-**Order Tracking**\
-Management dashboard for customer orders.
-
-**Analytics**\
-Sales graph and visitor statistics (Snapshot 2022).
+**Dashboard**\
+The home page is the demo dashboard of AdminLTE. Its orders, sales and
+visitors are sample numbers.
 
 **Responsive UI**\
 Fully compatible with mobile and tablet browsers.

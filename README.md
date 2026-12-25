@@ -9,13 +9,32 @@ the Web Programming course at **Dumlupınar University (DPU)**.
 
 -   **Developer:** Main Alashram
 -   **Completion Date:** May 2022
--   **Framework:** Laravel 8.x
+-   **Last Update:** December 2026
+-   **Framework:** Laravel 8.x with PHP 8.1 or newer
 -   **Template:** AdminLTE v2.4
 -   **Database:** MySQL
+-   **Based on:** [mairorodrigues/Laravel-AdminLTE](https://github.com/mairorodrigues/Laravel-AdminLTE)
 
 ------------------------------------------------------------------------
 
-## Installation & Setup (Archived)
+## What Comes from the Base Project
+
+The users, roles, permissions, settings and profile pages and the page
+layout come from the public project
+[Laravel-AdminLTE](https://github.com/mairorodrigues/Laravel-AdminLTE)
+by mairorodrigues.
+
+My own part is the shop:
+
+-   categories, products and posts, with their tables, forms, lists and
+    cover images
+-   the permissions of these pages, connected to the roles of the base
+    project
+-   the tests of the shop
+
+------------------------------------------------------------------------
+
+## Installation & Setup
 
 ### 1. Create Database
 
@@ -84,6 +103,27 @@ Access the application at:
 
     http://127.0.0.1:8000
 
+### Updating an Older Copy
+
+``` bash
+git pull
+php artisan migrate
+```
+
+This corrects the tables, adds the permissions of the shop, and gives
+new accounts the role "Members", which may only look. Accounts that
+registered before keep the role of an administrator, so check them on the
+page "Users".
+
+### Running the Tests
+
+``` bash
+php artisan test
+```
+
+The tests use a database in memory, so the data of the shop stays as it
+is.
+
 ------------------------------------------------------------------------
 
 ## Admin Credentials (2022)
@@ -91,12 +131,20 @@ Access the application at:
 Email: dev@dev.com\
 Password: root
 
+Change this password before you put the shop on the internet.
+
 ------------------------------------------------------------------------
 
-## Features (Legacy 2022 Version)
+## Features
 
 **Product Catalog**\
-Pages to list, add, edit and delete products, categories and posts.
+Pages to list, add, edit and delete products, categories and posts, each
+with a cover image.
+
+**Permissions**\
+Seeing, adding, editing and deleting are separate permissions for
+products, categories and posts. They are given to roles, and the pages
+show only the buttons that the user may use.
 
 **Dashboard**\
 The home page is the demo dashboard of AdminLTE. Its orders, sales and
@@ -107,4 +155,5 @@ Fully compatible with mobile and tablet browsers.
 
 ------------------------------------------------------------------------
 
-© 2022 Main Alashram - Dumlupınar University. All rights reserved.
+© 2022 Main Alashram - Dumlupınar University. The base project belongs
+to its author.

@@ -2,79 +2,76 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Concerns\SavesCoverImage;
+use App\Http\Requests\Shop\SaveCategoryRequest;
 use App\Models\Category;
+use Illuminate\Support\Str;
 
 class AdminCategoryController extends Controller
 {
-    protected $redirectTo = "/categories";
+    use SavesCoverImage;
 
-    public function index(Request $request)
+    public function index()
     {
-        $categories = Category::paginate(12);
+        $this->authorize('show-category', Category::class);
 
-        return view('categories.list')
-            ->with('categories', $categories);
+        $categories = Category::with('user')->latest('id')->paginate(12);
+
+        return view('categories.list', compact('categories'));
     }
 
     public function create()
     {
+        $this->authorize('create-category', Category::class);
+
         return view('categories.create');
     }
 
-    public function store(Request $request)
+    public function store(SaveCategoryRequest $request)
     {
+        $this->authorize('create-category', Category::class);
 
-        $category = new Category;
-        $category->title = $request->input('title');
-        $category->content = $request->input('content');
-        $category->status = "active";
-        $category->slug = Str::slug($category->title, '-');
-        $category->user_id = auth()->user()->id;
-        if ($request->file('caminho_img_login')) {
-            $files = $request->input('cover_image');
-            $extension = $files->getClientOriginalExtension();
-            $filaname = time() . ',' . $extension;
-            $files->move('public/image/', $filaname);
-            $category->cover_image = $filaname;
-        }
-
+        $category = new Category($request->validated());
+        $category->slug = Str::slug($category->title);
+        $category->status = 'active';
+        $category->user_id = $request->user()->id;
+        $this->saveCoverImage($category, $request->file('cover_image'));
         $category->save();
 
-        return redirect($this->redirectTo)->with('success', __('admin.CategoryCreated'));
-    }
-    public function update(Request $request ,Category $category)
-    {
+        $this->flashMessage('check', 'Category successfully added!', 'success');
 
-        $category->title = $request->input('title');
-        $category->content = $request->input('content');
-        $category->status = "active";
-        $category->slug = Str::slug($category->title, '-');
-        $category->user_id = auth()->user()->id;
-        if ($request->file('caminho_img_login')) {
-            $files = $request->input('cover_image');
-            $extension = $files->getClientOriginalExtension();
-            $filaname = time() . ',' . $extension;
-            $files->move('public/image/', $filaname);
-            $category->cover_image = $filaname;
-        }
-
-        $category->save();
-
-        return redirect($this->redirectTo)->with('success', __('admin.CategoryCreated'));
+        return redirect()->route('categories.index');
     }
 
     public function edit(Category $category)
-    {   
-        return view('categories.edit')
-            ->with('category', $category);
+    {
+        $this->authorize('edit-category', Category::class);
+
+        return view('categories.edit', compact('category'));
+    }
+
+    public function update(SaveCategoryRequest $request, Category $category)
+    {
+        $this->authorize('edit-category', Category::class);
+
+        $category->fill($request->validated());
+        $category->slug = Str::slug($category->title);
+        $this->saveCoverImage($category, $request->file('cover_image'));
+        $category->save();
+
+        $this->flashMessage('check', 'Category updated successfully!', 'success');
+
+        return redirect()->route('categories.index');
     }
 
     public function destroy(Category $category)
     {
+        $this->authorize('destroy-category', Category::class);
+
         $category->delete();
-        return redirect($this->redirectTo)->with('success', __('admin.CategoryDeleted'));
+
+        $this->flashMessage('check', 'Category successfully deleted!', 'success');
+
+        return redirect()->route('categories.index');
     }
 }

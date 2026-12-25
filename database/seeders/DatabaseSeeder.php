@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
@@ -13,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
 
         $this->command->info('Initializing...');
         $this->command->info('Deleting tables...');
@@ -33,6 +34,7 @@ class DatabaseSeeder extends Seeder
             ConfigTableSeeder::class,
             PermissionRoleTablesSeeder::class,
             RoleUserTablesSeeder::class,
+            ShopAccessSeeder::class,
         ]);
 
         $oldDate = Carbon::create(2022, 05, 15, 10, 0, 0);
@@ -45,6 +47,6 @@ class DatabaseSeeder extends Seeder
 
         $this->command->info('Finished!');
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
     }
 }

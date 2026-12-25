@@ -20,7 +20,7 @@ class CreateProductsTable extends Migration
             $table->longText('content')->nullable($value = true);
             $table->unsignedInteger('user_id');
             $table->unsignedInteger('category_id')->nullable($value = true);
-            $table->unsignedInteger('cover_image');
+            $table->string('cover_image')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

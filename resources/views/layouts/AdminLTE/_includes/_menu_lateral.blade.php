@@ -16,15 +16,22 @@
 			</li>
 			
 			@endif
-			<li >
-				<a href="{{ route('categories.index') }}" title="categories"><i class="fa fa-user"></i> <span>categories</span></a>
-			</li>
-			<li >
-				<a href="{{ route('products.index') }}" title="Products"><i class="fa fa-user"></i> <span>Products</span></a>
-			</li>
-			<li >
-				<a href="{{ route('posts.index') }}" title="Products"><i class="fa fa-user"></i> <span>Posts</span></a>
-			</li>
+			@can('show-category')
+				<li class="{{ Request::segment(1) === 'categories' ? 'active' : null }}">
+					<a href="{{ route('categories.index') }}" title="Categories"><i class="fa fa-tags"></i> <span> Categories</span></a>
+				</li>
+			@endcan
+			@can('show-product')
+				<li class="{{ Request::segment(1) === 'products' ? 'active' : null }}">
+					<a href="{{ route('products.index') }}" title="Products"><i class="fa fa-cube"></i> <span> Products</span></a>
+				</li>
+			@endcan
+			@can('show-post')
+				<li class="{{ Request::segment(1) === 'posts' ? 'active' : null }}">
+					<a href="{{ route('posts.index') }}" title="Posts"><i class="fa fa-newspaper-o"></i> <span> Posts</span></a>
+				</li>
+			@endcan
+			@can('show-user')
 			<li class="treeview 
 				{{ Request::segment(1) === 'config' ? 'active menu-open' : null }}
 				{{ Request::segment(1) === 'user' ? 'active menu-open' : null }}
@@ -54,7 +61,8 @@
 						</a>
 					</li>
 				</ul>
-			</li>      
+			</li>
+			@endcan
 		</ul>
 	</section>
 </aside>

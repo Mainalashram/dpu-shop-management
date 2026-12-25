@@ -19,9 +19,9 @@ class CreateCategoriesTable extends Migration
             $table->string('title', 255);
             $table->longText('content')->nullable($value = true);
             $table->unsignedInteger('user_id');
-            $table->unsignedInteger('cover_image')->nullable($value = true);
+            $table->string('cover_image')->nullable();
             $table->string('status', 20);
-            $table->unsignedInteger('slug');
+            $table->string('slug');
             $table->timestamps();
             $table->softDeletes();
         });

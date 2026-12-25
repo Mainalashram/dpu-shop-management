@@ -13,3 +13,13 @@
     border-radius: 5px;
 }
 
+.shop-table > tbody > tr > td {
+    vertical-align: middle;
+}
+
+.shop-table img {
+    width: 36px;
+    height: 36px;
+    margin-right: 8px;
+    object-fit: cover;
+}

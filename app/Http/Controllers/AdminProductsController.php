@@ -2,73 +2,77 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Http\Controllers\Concerns\SavesCoverImage;
+use App\Http\Requests\Shop\SaveProductRequest;
 use App\Models\Category;
-
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Product;
 
 class AdminProductsController extends Controller
 {
-    protected $redirectTo = "/products";
+    use SavesCoverImage;
 
-    public function index(Request $request)
+    public function index()
     {
-        $products = Product::paginate($request->filled('list') ? 1000 : 12);
+        $this->authorize('show-product', Product::class);
 
-        return view('products.list')->with('products', $products);
+        $products = Product::with('category', 'user')->latest('id')->paginate(12);
+
+        return view('products.list', compact('products'));
     }
 
     public function create()
     {
-        $categories = Category::get();
-        
-        return view('products.create')
-        ->with('categories', $categories);
+        $this->authorize('create-product', Product::class);
+
+        $categories = Category::orderBy('title')->get();
+
+        return view('products.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(SaveProductRequest $request)
     {
-        $product = new Product;
-        $product->title = $request->input('title');
-        $product->summary = $request->input('summary');
-        $product->content = $request->input('content');
-        $product->user_id = auth()->user()->id;
-        $product->category = $request->input('category');
-        $product->cover_image = $request->input('cover_image_id');
-        
+        $this->authorize('create-product', Product::class);
+
+        $product = new Product($request->validated());
+        $product->user_id = $request->user()->id;
+        $this->saveCoverImage($product, $request->file('cover_image'));
         $product->save();
 
-        return redirect($this->redirectTo)->with('success', __('admin.ProductCreated'));
-    }
-    public function update(Request $request,Product $product)
-    {
-        $product->title = $request->input('title');
-        $product->summary = $request->input('summary');
-        $product->content = $request->input('content');
-        $product->user_id = auth()->user()->id;
-        $product->category = $request->input('category');
-        $product->cover_image = $request->input('cover_image_id');
-        
-        $product->save();
+        $this->flashMessage('check', 'Product successfully added!', 'success');
 
-        return redirect()->back()->with('success', __('admin.ProductUpdated'));
+        return redirect()->route('products.index');
     }
-        
+
     public function edit(Product $product)
     {
-        $categories = Category::get();
-    
-        return view('products.edit')
-            ->with('product', $product)
-            ->with('categories', $categories);
+        $this->authorize('edit-product', Product::class);
+
+        $categories = Category::orderBy('title')->get();
+
+        return view('products.edit', compact('product', 'categories'));
     }
 
+    public function update(SaveProductRequest $request, Product $product)
+    {
+        $this->authorize('edit-product', Product::class);
 
+        $product->fill($request->validated());
+        $this->saveCoverImage($product, $request->file('cover_image'));
+        $product->save();
+
+        $this->flashMessage('check', 'Product updated successfully!', 'success');
+
+        return redirect()->route('products.index');
+    }
 
     public function destroy(Product $product)
     {
+        $this->authorize('destroy-product', Product::class);
+
         $product->delete();
-        return redirect($this->redirectTo)->with('success', __('admin.ProductDeleted'));
+
+        $this->flashMessage('check', 'Product successfully deleted!', 'success');
+
+        return redirect()->route('products.index');
     }
 }

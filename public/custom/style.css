@@ -23,3 +23,15 @@
     margin-right: 8px;
     object-fit: cover;
 }
+
+.shop-latest .product-img img {
+    object-fit: cover;
+}
+
+.shop-posts > li {
+    padding: 8px 0;
+}
+
+.shop-posts > li + li {
+    border-top: 1px solid #f4f4f4;
+}

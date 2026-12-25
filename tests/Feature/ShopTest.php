@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 /**
- * Categories, products and posts: saving, pictures and permissions. The last tests are about the accounts.
+ * The home page, then categories, products and posts: saving, pictures and permissions. The last tests are about the accounts.
  * The tests use a database in memory and a folder of their own, so they never touch the data of a real shop.
  * تستعمل الاختبارات قاعدة بيانات في الذاكرة ومجلدًا خاصًا بها، فلا تمس بيانات متجر حقيقي
  */
@@ -63,6 +63,40 @@ class ShopTest extends TestCase
         foreach (['/', '/categories', '/products', '/posts/create'] as $page) {
             $this->get($page)->assertRedirect('/login');
         }
+    }
+
+    public function test_the_home_page_shows_the_real_numbers_of_the_shop()
+    {
+        $this->actingAs($this->administrator());
+        $this->get('/home')->assertOk()->assertSee('<h3>0</h3>', false)->assertSee('Nothing here yet.');
+
+        [$books, $games] = [$this->category('Books'), $this->category('Games')];
+        foreach (['Novel', 'Atlas', 'Old map'] as $title) {
+            $this->post('/products', $this->fields($books, $title));
+        }
+        $this->post('/products', $this->fields($games, 'Chess'));
+        $this->post('/posts', $this->fields($books, 'Opening hours'));
+        Product::where('title', 'Old map')->firstOrFail()->delete();
+
+        $this->get('/home')->assertOk()
+            ->assertSeeInOrder(['<h3>3</h3>', 'Products', '<h3>2</h3>', 'Categories', '<h3>1</h3>', 'Posts', '<h3>'.User::count().'</h3>', 'Users'], false)
+            ->assertSeeInOrder(['Chess', 'Atlas', 'Novel', 'Products by Category', 'Books', '<b>2</b>/3', 'Games', '<b>1</b>/3', 'Opening hours'], false)
+            ->assertDontSee('Old map')->assertDontSee('Nothing here yet.');
+    }
+
+    public function test_the_home_page_shows_only_what_the_account_may_open()
+    {
+        $this->category('Books');
+        $visitor = $this->visitor();
+
+        $this->actingAs($visitor)->get('/home')->assertOk()
+            ->assertSee('Your account has no role yet')->assertDontSee('Latest Products')->assertDontSee('Books');
+
+        $visitor->roles()->attach(Role::where('name', 'Members')->value('id'));
+
+        $this->actingAs($visitor->fresh())->get('/home')->assertOk()
+            ->assertSee('Latest Products')->assertSee('Books')->assertSee('Latest Posts')
+            ->assertDontSee('Your account has no role yet')->assertDontSee('small-box bg-red');
     }
 
     public function test_a_category_can_be_added_and_changed()

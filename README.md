@@ -3,7 +3,9 @@
 This is a full-stack e-commerce management system developed as part of
 the Web Programming course at **Dumlupınar University (DPU)**.
 
-![Dashboard](public/img/config/dashboard.png)
+![The home page of the panel](public/img/config/dashboard.png)
+
+*The home page of the panel, here with sample products.*
 
 ## Project Overview
 
@@ -30,6 +32,7 @@ My own part is the shop:
     cover images
 -   the permissions of these pages, connected to the roles of the base
     project
+-   the home page with the numbers of the shop
 -   the tests of the shop
 
 ------------------------------------------------------------------------
@@ -147,8 +150,10 @@ products, categories and posts. They are given to roles, and the pages
 show only the buttons that the user may use.
 
 **Dashboard**\
-The home page is the demo dashboard of AdminLTE. Its orders, sales and
-visitors are sample numbers.
+The home page counts the products, categories, posts and users in the
+database. It also lists the latest products and posts, and shows how
+many products each category has. Every account sees only the parts that
+it may open.
 
 **Responsive UI**\
 Fully compatible with mobile and tablet browsers.

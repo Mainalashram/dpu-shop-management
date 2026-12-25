@@ -24,7 +24,8 @@ Create a new database named `dpu_shop_db` using phpMyAdmin or Terminal.
 ### 2. Clone Repository
 
 ``` bash
-git clone https://github.com/MainAlashram/Laravel-AdminLTE.git
+git clone https://github.com/MainAlashram/dpu-shop-management.git
+cd dpu-shop-management
 ```
 
 ### 3. Environment Setup
@@ -47,20 +48,20 @@ Set valid database credentials in `.env` for:
 composer install
 ```
 
-### 6. Create Symbolic Link for AdminLTE
+### 6. Create a Link for AdminLTE
 
-Run the following commands as an administrator.
+Run the command for your system in the project folder.
 
-**Windows Example**
+**Windows Example** (Command Prompt, no administrator needed)
 
-``` bash
-mklink /d "public\assets\adminlte" "vendor\almasaeed2010\adminlte"
+``` bat
+mklink /j "public\assets\adminlte" "vendor\almasaeed2010\adminlte"
 ```
 
 **Linux / Mac Example**
 
 ``` bash
-ln -s vendor/almasaeed2010/adminlte public/assets/adminlte
+ln -s ../../vendor/almasaeed2010/adminlte public/assets/adminlte
 ```
 
 ### 7. Database & Key Generation
